@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">PR_23</string>
+    <string name="propusk">Пропустить</string>
+    <string name="analiz">Анализы</string>
+    <string name="express">Экспресс сбор и получение проб</string>
+    <string name="notification">Уведомления</string>
+    <string name="skoro">Вы быстро узнаете о результатах</string>
+    <string name="monitor">Мониторинг</string>
+    <string name="nashi">Наши врачи всегда наблюдают
+за вашими показателями здоровья</string>
+</resources>
