@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.content.Intent;
+import android.widget.TextView; // Добавляем импорт
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -26,6 +27,15 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+
+        TextView tvSkip = findViewById(R.id.txt_propusk); // Используем ваш ID
+        tvSkip.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, EmailActivity.class);
+            startActivity(intent);
+            overridePendingTransition(android.R.anim.slide_in_left, android.R.anim.slide_out_right);
+        });
+
+
         gestureDetector = new GestureDetector(this, new SwipeGestureListener());
     }
 
@@ -46,8 +56,7 @@ public class MainActivity extends AppCompatActivity {
             float diffX = e2.getX() - e1.getX();
             if (Math.abs(diffX) > SWIPE_THRESHOLD && Math.abs(velocityX) > SWIPE_VELOCITY_THRESHOLD) {
                 if (diffX > 0) {
-                    // Свайп вправо – предыдущий экран (здесь его нет)
-                    // Можно ничего не делать или показать сообщение
+                    // Свайп вправо – предыдущий экран
                 } else {
                     // Свайп влево – переход на activity_swipe_2
                     Intent intent = new Intent(MainActivity.this, activity_swipe_2.class);

@@ -1,5 +1,6 @@
 package com.example.pr_23;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
@@ -49,7 +50,9 @@ public class Activity_swipe3 extends AppCompatActivity {
                     finish();
                     overridePendingTransition(android.R.anim.slide_in_left, android.R.anim.slide_out_right);
                 } else {
-                    // Свайп влево – дальше экранов нет, ничего не делаем
+                    Intent intent = new Intent(Activity_swipe3.this, EmailActivity.class);
+                    startActivity(intent);
+                    overridePendingTransition(android.R.anim.slide_in_left, android.R.anim.slide_out_right);
                 }
                 return true;
             }
